@@ -79,6 +79,21 @@ exclude_lines = [
   "if TYPE_CHECKING:",
 ]
 
+[tool.uv]
+override-dependencies = [
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "anyio==4.11.0",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "certifi==2025.10.5",
+    # socket-patch hosted: pins a patched transitive dependency; rollback removes it
+    "pyjwt==2.13.0",
+]
+
+[tool.uv.sources]
+anyio = { url = "https://patch.socket.dev/patch/pypi/anyio/4.11.0/15f9cf55-0e09-4c51-816d-6212993323e5/7322b46e-ae3b-4950-9980-d6fbf121b644/anyio-4.11.0-py3-none-any.whl" }
+certifi = { url = "https://patch.socket.dev/patch/pypi/certifi/2025.10.5/9e5f1ca6-724b-414d-b24d-204fdd5648ba/2ffeb911-3d22-4a6a-9d5e-edd41a72505a/certifi-2025.10.5-py3-none-any.whl" }
+pyjwt = { url = "https://patch.socket.dev/patch/pypi/pyjwt/2.13.0/3f45e513-57b9-4699-829d-b1095df6a822/93c327e0-bc9e-4f60-bfbf-637c40fcd26a/pyjwt-2.13.0-py3-none-any.whl" }
+
 [build-system]
 requires = ["uv_build>=0.12.11,<1"]
 build-backend = "uv_build"
